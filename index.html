@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ภารกิจจีบขั้นสุด 💗</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Prompt',sans-serif;
+    background:#ffc0cb;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* หัวใจพื้นหลัง */
+.heart-bg{
+    position:fixed;
+    font-size:20px;
+    color:#ff4d94;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    width:330px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    position:relative;
+    z-index:2;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.main-btn{ background:#ff69b4; color:white; }
+.yes{ background:#ff4d94; color:white; }
+.no{ background:#ff6b6b; color:white; }
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.hidden{ display:none; }
+
+.big{
+    font-size:22px;
+    animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- หน้า 1 -->
+<div id="page1">
+    <h2 id="typing"></h2>
+    <button class="main-btn" onclick="nextPage(2)">
+        กดสิ เดี๋ยวเลี้ยงชาบู 😏
+    </button>
+</div>
+
+<!-- หน้า 2 -->
+<div id="page2" class="hidden">
+    <h2>ตกลงเป็นแฟน หรือจะให้จีบเพิ่มอีก 3 ปีดี 🤨</h2>
+    <button class="yes" onclick="nextPage(3)">ตกลง 😎❤️</button>
+    <button class="no" onmouseover="moveButton(this)">ไม่ตกลง 😜</button>
+</div>
+
+<!-- หน้า 3 (หน้าใหม่เพิ่ม) -->
+<div id="page3" class="hidden">
+    <h2 class="big">
+        โอเค งั้นสรุปเลยนะ...<br>
+        ต่อจากนี้ขอจีบแบบถูกกฎหมาย ❤️😆
+    </h2>
+    <button class="main-btn" onclick="secretLove()">
+        มีอะไรจะบอกอีก 😳
+    </button>
+    <p id="finalText"></p>
+</div>
+
+</div>
+
+<script>
+/* พิมพ์ทีละตัว */
+const text="เว็บนี้สร้างมาเพื่อคนสวยที่สุดในโลก 🌍 (ซึ่งก็คือคุณนั่นแหละ)";
+let i=0;
+function typing(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,40);
+    }
+}
+typing();
+
+/* เปลี่ยนหน้า */
+function nextPage(page){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.add("hidden");
+    document.getElementById("page"+page).classList.remove("hidden");
+}
+
+/* ปุ่มหนี */
+function moveButton(btn){
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+    btn.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+
+/* ปุ่มลับ */
+function secretLove(){
+    document.getElementById("finalText").innerHTML=
+    "จริง ๆ แล้ว... ไม่ได้จะเลี้ยงแค่ชาบู แต่จะเลี้ยงทั้งชีวิตเลย 😎💗";
+}
+
+/* หัวใจพื้นหลังลอย */
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart-bg");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+},300);
+
+</script>
+
+</body>
+</html>
